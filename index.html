@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danny Arzu — Founder & Systems Leader</title>
+<meta name="description" content="Danny Arzu — Founder & Director, Systems Leader, Blockchain & Smart Contract Strategist.">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-elev:#12151c;
+    --border:#242a35;
+    --text:#e7eaf0;
+    --text-dim:#9aa3b2;
+    --accent:#5eead4;
+    --accent-2:#a78bfa;
+    --chip-bg:#161b24;
+    --chip-border:#2a3140;
+    --mono: "SF Mono", "Consolas", "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f7f5;
+    --bg-elev:#ffffff;
+    --border:#e2e2df;
+    --text:#1d1f23;
+    --text-dim:#5a5f6a;
+    --accent:#0f766e;
+    --accent-2:#6d28d9;
+    --chip-bg:#f0f1ee;
+    --chip-border:#dcdcd8;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f7f7f5;
+      --bg-elev:#ffffff;
+      --border:#e2e2df;
+      --text:#1d1f23;
+      --text-dim:#5a5f6a;
+      --accent:#0f766e;
+      --accent-2:#6d28d9;
+      --chip-bg:#f0f1ee;
+      --chip-border:#dcdcd8;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 96px;
+  }
+
+  header.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:36px;
+  }
+  .hero h1{
+    font-size:clamp(28px,4vw,40px);
+    margin:0 0 6px;
+    letter-spacing:-0.02em;
+  }
+  .hero .title{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--accent);
+    letter-spacing:0.02em;
+    margin:0 0 14px;
+  }
+  .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
+    font-size:14px;
+    color:var(--text-dim);
+  }
+  .contact a{text-decoration:none;border-bottom:1px solid transparent;}
+  .contact a:hover{border-bottom-color:var(--accent);}
+
+  #theme-toggle{
+    flex-shrink:0;
+    background:var(--chip-bg);
+    border:1px solid var(--chip-border);
+    color:var(--text-dim);
+    border-radius:999px;
+    padding:8px 14px;
+    font-family:var(--mono);
+    font-size:12px;
+    cursor:pointer;
+  }
+  #theme-toggle:hover{color:var(--text);}
+
+  section{margin-bottom:40px;}
+  h2{
+    font-family:var(--mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--text-dim);
+    border-bottom:1px solid var(--border);
+    padding-bottom:8px;
+    margin:0 0 18px;
+  }
+
+  .summary p{
+    font-size:16.5px;
+    color:var(--text);
+    margin:0;
+  }
+
+  .card-list{display:flex;flex-direction:column;gap:14px;}
+  .card{
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:15px;
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:14px;}
+  .chip-group{
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    flex:1 1 220px;
+  }
+  .chip-group h3{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-2);
+    margin:0 0 10px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    background:var(--chip-bg);
+    border:1px solid var(--chip-border);
+    border-radius:999px;
+    padding:4px 11px;
+    font-size:12.5px;
+    color:var(--text-dim);
+    font-family:var(--mono);
+  }
+
+  .job{
+    position:relative;
+    padding-left:22px;
+    border-left:2px solid var(--border);
+    margin-bottom:26px;
+  }
+  .job:last-child{margin-bottom:0;}
+  .job::before{
+    content:"";
+    position:absolute;
+    left:-6px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .job-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:6px 16px;
+    margin-bottom:2px;
+  }
+  .job-role{font-weight:600;font-size:16px;}
+  .job-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .job-org{
+    font-size:14px;
+    color:var(--text-dim);
+    margin-bottom:10px;
+  }
+  .job-org a{color:var(--text-dim);}
+  .job ul{margin:6px 0 0;padding-left:18px;}
+  .job li{margin-bottom:6px;font-size:14.5px;}
+
+  .subjob{
+    margin-top:14px;
+    padding-left:14px;
+    border-left:2px dashed var(--border);
+  }
+  .subjob-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:6px 16px;
+    align-items:baseline;
+  }
+  .subjob-role{font-weight:600;font-size:14.5px;}
+  .subjob-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+
+  .edu-item, .cert-item{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14.5px;
+  }
+  .edu-item:last-child, .cert-item:last-child{border-bottom:none;}
+  .edu-degree, .cert-name{font-weight:600;}
+  .edu-school, .cert-note{color:var(--text-dim);}
+
+  footer{
+    margin-top:56px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    font-size:12.5px;
+    color:var(--text-dim);
+    font-family:var(--mono);
+    text-align:center;
+  }
+
+  @media (max-width:520px){
+    .wrap{padding:36px 16px 72px;}
+    header.hero{flex-direction:column;}
+    #theme-toggle{align-self:flex-start;}
+  }
+
+  @media print{
+    body{background:#fff;color:#000;}
+    .wrap{max-width:100%;padding:0;}
+    #theme-toggle{display:none;}
+    .card, .chip-group{background:#fff;border-color:#ccc;}
+    .job::before{background:#000;}
+    a{color:#000;text-decoration:underline;}
+    section{margin-bottom:26px;break-inside:avoid;}
+    .job{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>Danny Arzu</h1>
+      <p class="title">Founder &amp; Director · Systems Leader · Blockchain &amp; Smart Contract Strategist</p>
+      <div class="contact">
+        <a href="mailto:dannyarzu@gmail.com">dannyarzu@gmail.com</a>
+        <a href="https://www.linkedin.com/in/dannyarzu/" target="_blank" rel="noopener">linkedin.com/in/dannyarzu</a>
+      </div>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme">◐ theme</button>
+  </header>
+
+  <section class="summary">
+    <h2>Summary</h2>
+    <p>I don&rsquo;t build programs, I build bridges between people, systems and technology, turning complex problems into solutions teams, athletes, professionals and creatives can actually use. My foundation spans five years in the classroom, three years developing workshops, and five years of management experience across sports and nonprofits, now strengthened by hands-on work with AI agents, RAG, Linux infrastructure, FastAPI, PostgreSQL, Solidity smart contracts and cybersecurity. My superpower is the ability to understand the user, translate business and compliance requirements, manage cross-functional work, troubleshoot technical systems and explain solutions in language people trust. Across SportTech, FinTech, EdTech and emerging technology, I bring the curiosity to ask better questions, the ownership to move ideas into proof of concept and the communication skills to bring technical and nontechnical stakeholders with me.</p>
+  </section>
+
+  <section class="projects">
+    <h2>Tech Projects</h2>
+    <div class="card-list">
+      <div class="card">Architected and operated a 24/7 AI-agent and retrieval-augmented generation infrastructure stack using Ubuntu Server, FastAPI, REST APIs, LangChain, LangGraph, Ollama, Docker, Qdrant, Chroma, PostgreSQL/pgvector, systemd, tmux, health monitoring and human-in-the-loop approval workflows.</div>
+      <div class="card">Engineered a portfolio of Solidity smart-contract proofs of concept for tokenized NIL and real-world asset workflows, including escrow, deferred payouts, revenue splitting, role-based access control, attestations and oracle-dependent conditions using Foundry, Hardhat, ethers.js and OpenZeppelin.</div>
+      <div class="card">Translated athlete, compliance and education requirements into technical product specifications, user roles, data flows and programmable payout logic for NextPlay Nexus, connecting athlete profiles, sponsor offers, eligibility checks, audit records and payment events within a compliance-aware SportTech architecture.</div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <div class="chips">
+      <div class="chip-group">
+        <h3>AI Agents &amp; RAG</h3>
+        <div class="chip-row">
+          <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Ollama</span>
+          <span class="chip">Qdrant</span><span class="chip">Chroma</span><span class="chip">pgvector</span>
+          <span class="chip">Human-in-the-loop</span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h3>Backend &amp; Infra</h3>
+        <div class="chip-row">
+          <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">REST APIs</span>
+          <span class="chip">Ubuntu / Linux</span><span class="chip">Docker</span><span class="chip">systemd</span>
+          <span class="chip">tmux</span><span class="chip">Cybersecurity</span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h3>Blockchain</h3>
+        <div class="chip-row">
+          <span class="chip">Solidity</span><span class="chip">Foundry</span><span class="chip">Hardhat</span>
+          <span class="chip">ethers.js</span><span class="chip">OpenZeppelin</span><span class="chip">Smart Contract Architecture</span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h3>Leadership &amp; Ops</h3>
+        <div class="chip-row">
+          <span class="chip">Curriculum Design</span><span class="chip">Stakeholder Management</span>
+          <span class="chip">Community &amp; Event Ops</span><span class="chip">Compliance Translation</span>
+          <span class="chip">Cross-functional Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-role">Founder &amp; Chief Technology Officer</span>
+        <span class="job-meta">Oct 2025 – Present</span>
+      </div>
+      <div class="job-org">NextPlay Nexus &middot; Houston, TX</div>
+      <ul>
+        <li>Founded and led a player-centered development ecosystem focused on athlete education, NIL strategy, financial literacy, and emerging technology infrastructure, with an emphasis on blockchain-enabled governance and smart contract logic.</li>
+        <li>Designed and oversaw a multi-grade (9&ndash;12) curriculum framework integrating NIL education, financial systems, mental wellness, contract literacy, and career planning, optimized for athletic learners and institutional adoption.</li>
+        <li>Architected rules-based automation concepts using smart contract logic to model NIL eligibility, revenue distribution, deferred compensation, and compliance safeguards.</li>
+        <li>Translated legal and regulatory frameworks (NCAA, state NIL laws) into teachable, operational models for students, parents, and institutional partners.</li>
+        <li>Led early-stage smart contract POCs focused on transparency, auditability, and incentive alignment rather than token speculation.</li>
+        <li>Managed partnerships, pilots, and stakeholder engagement with educators, athletes, families, and community organizations.</li>
+        <li>Served as principal strategist, curriculum designer, product architect, and facilitator&mdash;balancing innovation with governance and risk considerations.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-role">Community Manager &amp; Event Operations Lead</span>
+        <span class="job-meta">June 2025 – Present</span>
+      </div>
+      <div class="job-org">StillSpoke Wellness &middot; Houston, TX</div>
+      <ul>
+        <li>Collectively led community strategy, content, events, and monetization for two culturally rooted wellness and experiential brands serving diverse urban communities.</li>
+        <li>Built and managed social media platforms from zero, developing original content pipelines aligned with brand identity and audience psychology.</li>
+        <li>Grew engaged communities through consistent programming, narrative-driven content, and experiential events, converting community members into paying participants.</li>
+        <li>Planned, facilitated, and managed ticketed events, including logistics, vendor coordination, guest experience, and post-event analysis.</li>
+        <li>Designed and issued NFT-based community acknowledgements and access passes, enabling gated event entry and member recognition.</li>
+        <li>Implemented community funnels that converted engagement into revenue, sponsorship interest, and repeat attendance.</li>
+        <li>Managed end-to-end community lifecycle: awareness &rarr; engagement &rarr; trust &rarr; monetization.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-role">Teacher &ndash; STEM Education</span>
+        <span class="job-meta">June 2021 – Dec 2025</span>
+      </div>
+      <ul>
+        <li>Partnered with cross-functional stakeholders to design and deliver inclusive, standards-aligned curriculum, driving measurable student achievement outcomes within a high-accountability academic environment.</li>
+        <li>Served as a primary communication bridge between students, families, and school leadership, aligning expectations, addressing challenges, and fostering psychologically safe, high-performance learning spaces.</li>
+        <li>Leveraged student performance data and continuous feedback loops to implement differentiated instruction strategies and iterative improvement cycles.</li>
+        <li>Translated complex instructional objectives into accessible learning experiences, adapting delivery in real time to meet diverse learner needs.</li>
+        <li>Founded and led an after-school yoga and wellness program, engaging students, teachers, and staff across grade levels to support mental health, focus, and community cohesion.</li>
+        <li>Designed and led a data-driven STAAR preparation initiative, analyzing assessment data to create targeted intervention plans and tailored instructional content.</li>
+        <li>Selected to serve on the School Culture Committee and Equity Task Force, collaborating with administrators, educators, and community liaisons to refine policies that promote inclusion, accountability, and long-term institutional improvement.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-role">Community Outreach Coordinator</span>
+        <span class="job-meta">Sep 2018 – Jun 2019 · 10 mos</span>
+      </div>
+      <div class="job-org">Orange Bowl Committee &middot; Full-time &middot; Miami/Fort Lauderdale Area</div>
+      <ul>
+        <li>Assisted Team Operations with the College Football Playoff National Championship and annual bowl games.</li>
+        <li>Administered over $250,000 in grants and scholarships.</li>
+        <li>Led day-to-day administrative operations of the Community Outreach department, including budget reconciliations, purchase order processing, event fulfillment, constant contact communications, production, and sub-committee management.</li>
+        <li>Oversaw operations and compliance of over 60 youth football &amp; cheer programs consisting of over 10,000 participants.</li>
+        <li>Established and maintained relationships with D2, D3, NAIA, and JUCO football athletic programs.</li>
+        <li>Managed an 8-month annual Orange Bowl Leadership Academy focused on academic learning, leadership skills, and community engagement for over 300 youth in the Miami-Dade and Broward area.</li>
+        <li>Planned, managed, and executed over 100 community events and programs.</li>
+        <li>Coordinated and monitored the involvement of 9 Orange Bowl sub-committees consisting of approximately 135 South Florida industry professionals and community leaders.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-role">Miami Dolphins and Hard Rock Stadium</span>
+        <span class="job-meta">1 yr 4 mos</span>
+      </div>
+      <div class="job-org">Miami, Florida</div>
+
+      <div class="subjob">
+        <div class="subjob-head">
+          <span class="subjob-role">Youth Program Lead</span>
+          <span class="subjob-meta">Jan 2018 – Sep 2018 · 9 mos</span>
+        </div>
+        <ul>
+          <li>Oversaw the Junior Dolphins High School Media Day events.</li>
+          <li>Assisted with the planning and execution of Junior Dolphins Football Camp and Miami Dolphins Training Camp.</li>
+          <li>Established and maintained relationships with local South Florida high school and youth football coaches.</li>
+          <li>Organized and executed gameday/special event marketing and sponsorship activation.</li>
+          <li>Managed and assisted part-time staff with hiring, payroll, and scheduling.</li>
+          <li>Assisted with inter- and cross-department special events, including 7-on-7 Tournament, Fins Weekend, and A Hope to Dream Slumber Party.</li>
+          <li>Managed and oversaw Youth Program storage and inventory.</li>
+        </ul>
+      </div>
+
+      <div class="subjob">
+        <div class="subjob-head">
+          <span class="subjob-role">Youth Program Game Day Staff Assistant</span>
+          <span class="subjob-meta">Aug 2017 – Dec 2017 · 5 mos</span>
+        </div>
+      </div>
+
+      <div class="subjob">
+        <div class="subjob-head">
+          <span class="subjob-role">Football Operations Intern</span>
+          <span class="subjob-meta">Aug 2017 · 1 mo</span>
+        </div>
+      </div>
+
+      <div class="subjob">
+        <div class="subjob-head">
+          <span class="subjob-role">Youth Programs Intern</span>
+          <span class="subjob-meta">Jun 2017 – Aug 2017 · 3 mos</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="certifications">
+    <h2>Certifications</h2>
+    <div>
+      <div class="cert-item"><span class="cert-name">Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</span></div>
+      <div class="cert-item"><span class="cert-name">Cyfrin Updraft &mdash; Blockchain Basics</span></div>
+      <div class="cert-item"><span class="cert-name">CompTIA Competency in Technology Fundamentals</span></div>
+      <div class="cert-item"><span class="cert-name">CompTIA A+</span><span class="cert-note">in progress</span></div>
+      <div class="cert-item"><span class="cert-name">CompTIA Network+</span><span class="cert-note">in progress</span></div>
+    </div>
+  </section>
+
+  <section class="education">
+    <h2>Education</h2>
+    <div>
+      <div class="edu-item">
+        <span class="edu-degree">B.S., Recreation, Tourism &amp; Events (Sports Management)</span>
+        <span class="edu-school">Florida State University</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-degree">A.A., Economics</span>
+        <span class="edu-school">Tallahassee Community College</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    built with zero dependencies &middot; view source is the whole site
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var stored = localStorage.getItem('theme');
+  if (stored) root.setAttribute('data-theme', stored);
+
+  btn.addEventListener('click', function(){
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+})();
+</script>
+</body>
+</html>
